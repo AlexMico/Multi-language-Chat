@@ -1,0 +1,19 @@
+<input id="text"><button id="send">Trimite</button>
+<pre id="log"></pre>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+<script>
+const client = new StompJs.Client({
+  brokerURL: 'ws://localhost:8080/ws',
+  connectHeaders: { Authorization: 'Bearer ' + prompt('Token') },
+  onConnect: () => {
+    log.textContent += 'Conectat\n';
+    client.subscribe('/topic/rooms/1', m => log.textContent += m.body + '\n');
+  },
+  onStompError: f => log.textContent += 'Eroare: ' + f.headers.message + '\n'
+});
+send.onclick = () => client.publish({
+  destination: '/app/rooms/1/send',
+  body: JSON.stringify({ text: text.value })
+});
+client.activate();
+</script>

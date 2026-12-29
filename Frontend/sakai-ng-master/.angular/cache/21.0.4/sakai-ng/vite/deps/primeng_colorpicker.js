@@ -1,44 +1,46 @@
 import {
   Overlay,
   OverlayModule
-} from "./chunk-TYLZNKFE.js";
+} from "./chunk-DZDKF54Y.js";
 import {
   BaseEditableHolder
-} from "./chunk-RB2HUSAL.js";
-import "./chunk-TJIBG2QR.js";
+} from "./chunk-2J7Y2RQR.js";
+import "./chunk-CJNXFFCQ.js";
 import {
   AutoFocus,
   AutoFocusModule
-} from "./chunk-XXCIEXCQ.js";
+} from "./chunk-JU4YMRDL.js";
 import "./chunk-INGZTHJO.js";
 import {
-  NG_VALUE_ACCESSOR
-} from "./chunk-EYTWQGAX.js";
-import {
   MotionModule
-} from "./chunk-WCUG7GS5.js";
+} from "./chunk-2DDGVDQM.js";
 import {
   zindexutils
 } from "./chunk-WWLRKEVG.js";
 import {
   PARENT_INSTANCE
-} from "./chunk-S7RKZQ2S.js";
+} from "./chunk-XQUBZKJ3.js";
 import {
   BaseStyle
-} from "./chunk-I5CZJLZK.js";
+} from "./chunk-CYI6Z2XQ.js";
 import {
   OverlayService,
   SharedModule,
   TranslationKeys
-} from "./chunk-L2X3QN3W.js";
+} from "./chunk-7QUM6YB3.js";
 import {
   Bind
-} from "./chunk-QTXRSE77.js";
+} from "./chunk-67CI5Q7F.js";
+import "./chunk-EOG5TL4Y.js";
+import "./chunk-5QCRAMDB.js";
+import {
+  NG_VALUE_ACCESSOR
+} from "./chunk-VZEA7JNP.js";
 import {
   CommonModule,
   NgIf
-} from "./chunk-BXG77ZNN.js";
-import "./chunk-BEH3MK3H.js";
+} from "./chunk-TSVYQC3Y.js";
+import "./chunk-2GUP4FMW.js";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -90,8 +92,6 @@ import {
 import "./chunk-JRFR6BLO.js";
 import "./chunk-HWYXSU2G.js";
 import "./chunk-MARUHEWW.js";
-import "./chunk-EOG5TL4Y.js";
-import "./chunk-5QCRAMDB.js";
 import "./chunk-GOMI4DH3.js";
 
 // node_modules/@primeuix/styles/dist/colorpicker/index.mjs

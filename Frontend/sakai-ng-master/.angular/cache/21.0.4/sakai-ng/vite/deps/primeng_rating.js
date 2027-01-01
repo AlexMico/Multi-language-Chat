@@ -12,6 +12,10 @@ import {
 } from "./chunk-AQJ7JDVU.js";
 import "./chunk-J4DSKYTF.js";
 import {
+  Bind,
+  BindModule
+} from "./chunk-67CI5Q7F.js";
+import {
   PARENT_INSTANCE
 } from "./chunk-XQUBZKJ3.js";
 import {
@@ -22,18 +26,14 @@ import {
   SharedModule
 } from "./chunk-7QUM6YB3.js";
 import {
-  Bind,
-  BindModule
-} from "./chunk-67CI5Q7F.js";
+  NG_VALUE_ACCESSOR
+} from "./chunk-VZEA7JNP.js";
 import "./chunk-EOG5TL4Y.js";
 import {
   bt,
   s3 as s,
   vt
 } from "./chunk-5QCRAMDB.js";
-import {
-  NG_VALUE_ACCESSOR
-} from "./chunk-VZEA7JNP.js";
 import {
   CommonModule,
   NgClass,

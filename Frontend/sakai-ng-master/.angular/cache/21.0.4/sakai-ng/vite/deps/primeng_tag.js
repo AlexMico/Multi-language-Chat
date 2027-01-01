@@ -1,4 +1,7 @@
 import {
+  Bind
+} from "./chunk-67CI5Q7F.js";
+import {
   BaseComponent,
   PARENT_INSTANCE
 } from "./chunk-XQUBZKJ3.js";
@@ -9,9 +12,6 @@ import {
   PrimeTemplate,
   SharedModule
 } from "./chunk-7QUM6YB3.js";
-import {
-  Bind
-} from "./chunk-67CI5Q7F.js";
 import "./chunk-EOG5TL4Y.js";
 import "./chunk-5QCRAMDB.js";
 import {

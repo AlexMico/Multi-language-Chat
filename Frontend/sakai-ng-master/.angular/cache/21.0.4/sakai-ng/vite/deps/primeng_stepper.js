@@ -1,10 +1,14 @@
 import {
   Motion,
   MotionModule
-} from "./chunk-2DDGVDQM.js";
+} from "./chunk-EUMNFC2G.js";
 import {
   transformToBoolean
 } from "./chunk-WWLRKEVG.js";
+import {
+  Bind,
+  BindModule
+} from "./chunk-67CI5Q7F.js";
 import {
   BaseComponent,
   PARENT_INSTANCE
@@ -16,10 +20,6 @@ import {
   PrimeTemplate,
   SharedModule
 } from "./chunk-7QUM6YB3.js";
-import {
-  Bind,
-  BindModule
-} from "./chunk-67CI5Q7F.js";
 import "./chunk-EOG5TL4Y.js";
 import {
   Y2 as Y,

@@ -47,4 +47,12 @@ public class MessageController {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         return messages.findTop30ByRoomIdAndIdLessThanOrderByIdDesc(roomId, before);
     }
+
+    @GetMapping("/api/rooms/{id}/members")
+    List<UserRepository.MemberName> memberNames(@AuthenticationPrincipal Jwt jwt,
+                                                @PathVariable("id") Long roomId) {
+        if (!members.existsById(new RoomMemberId(roomId, Long.valueOf(jwt.getSubject()))))
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        return users.findRoomMembers(roomId);
+    }
 }

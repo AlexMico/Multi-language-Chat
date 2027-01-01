@@ -3,6 +3,10 @@ import {
 } from "./chunk-2J7Y2RQR.js";
 import "./chunk-CJNXFFCQ.js";
 import {
+  Bind,
+  BindModule
+} from "./chunk-67CI5Q7F.js";
+import {
   PARENT_INSTANCE
 } from "./chunk-XQUBZKJ3.js";
 import {
@@ -12,16 +16,12 @@ import {
   SharedModule
 } from "./chunk-7QUM6YB3.js";
 import {
-  Bind,
-  BindModule
-} from "./chunk-67CI5Q7F.js";
+  NG_VALUE_ACCESSOR
+} from "./chunk-VZEA7JNP.js";
 import {
   rr
 } from "./chunk-EOG5TL4Y.js";
 import "./chunk-5QCRAMDB.js";
-import {
-  NG_VALUE_ACCESSOR
-} from "./chunk-VZEA7JNP.js";
 import {
   CommonModule,
   NgIf

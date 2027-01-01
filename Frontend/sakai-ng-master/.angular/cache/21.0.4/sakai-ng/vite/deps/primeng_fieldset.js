@@ -1,13 +1,17 @@
 import {
   MotionDirective,
   MotionModule
-} from "./chunk-2DDGVDQM.js";
+} from "./chunk-EUMNFC2G.js";
 import {
   PlusIcon
 } from "./chunk-AQJ7JDVU.js";
 import {
   MinusIcon
 } from "./chunk-J4DSKYTF.js";
+import {
+  Bind,
+  BindModule
+} from "./chunk-67CI5Q7F.js";
 import {
   BaseComponent,
   PARENT_INSTANCE
@@ -19,10 +23,6 @@ import {
   PrimeTemplate,
   SharedModule
 } from "./chunk-7QUM6YB3.js";
-import {
-  Bind,
-  BindModule
-} from "./chunk-67CI5Q7F.js";
 import "./chunk-EOG5TL4Y.js";
 import {
   s3 as s

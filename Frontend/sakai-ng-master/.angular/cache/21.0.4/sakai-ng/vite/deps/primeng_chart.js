@@ -1,4 +1,8 @@
 import {
+  Bind,
+  BindModule
+} from "./chunk-67CI5Q7F.js";
+import {
   BaseComponent
 } from "./chunk-XQUBZKJ3.js";
 import {
@@ -7,10 +11,6 @@ import {
 import {
   SharedModule
 } from "./chunk-7QUM6YB3.js";
-import {
-  Bind,
-  BindModule
-} from "./chunk-67CI5Q7F.js";
 import "./chunk-EOG5TL4Y.js";
 import "./chunk-5QCRAMDB.js";
 import {

@@ -1,42 +1,40 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RxStomp } from '@stomp/rx-stomp';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { Subscription } from 'rxjs';
+import { combineLatest, distinctUntilChanged, filter, map, Subscription } from 'rxjs';
+import { Room, RoomService } from './room.service';
 
-interface Room { id: number; name: string | null; type: string; }
 interface Msg { id: number; senderId: number; originalText: string; }
 
 @Component({
   selector: 'app-chat',
   imports: [FormsModule, ButtonModule, InputTextModule],
   template: `
-    <div class="card flex gap-4">
-      <div class="flex flex-col gap-2 w-48">
-        @for (r of rooms(); track r.id) {
-          <p-button [label]="r.name || 'Chat privat ' + r.id"
-                    [outlined]="room()?.id !== r.id" (onClick)="open(r)" />
-        }
-      </div>
-      <div class="flex-1 flex flex-col gap-2">
-        <div class="h-96 overflow-y-auto flex flex-col gap-2">
-          @for (m of messages(); track m.id) {
-            <div [class.self-end]="m.senderId === me">
-              <small>{{ m.senderId === me ? 'Eu' : names()[m.senderId] }}</small>
-              <div>{{ m.originalText }}</div>
-            </div>
-          }
-        </div>
-        @if (room()) {
-          <div class="flex gap-2">
-            <input pInputText class="flex-1" maxlength="2000" placeholder="Scrie un mesaj"
-                   [(ngModel)]="text" (keyup.enter)="send()" />
-            <p-button label="Trimite" (onClick)="send()" />
+    <div class="card flex flex-col gap-3">
+      <h3 class="m-0">{{ room()?.name || 'Alege o cameră' }}</h3>
+      <div class="h-96 overflow-y-auto flex flex-col gap-3">
+        @for (m of messages(); track m.id) {
+          <div class="flex flex-col border-b border-surface pb-3"
+               [class.items-end]="m.senderId === me" [class.items-start]="m.senderId !== me">
+            <small class="font-semibold text-muted-color mb-2">
+              {{ m.senderId === me ? 'Eu' : names()[m.senderId] }}
+            </small>
+            <div class="px-4 py-2 rounded-2xl border border-surface break-words whitespace-pre-wrap"
+                 style="max-width: 70%"
+                 [class.bg-primary]="m.senderId === me"
+                 [class.text-primary-contrast]="m.senderId === me">{{ m.originalText }}</div>
           </div>
         }
+      </div>
+      <div class="flex gap-2">
+        <input pInputText class="flex-1" maxlength="2000" placeholder="Scrie un mesaj"
+               [disabled]="!room()" [(ngModel)]="text" (keyup.enter)="send()" />
+        <p-button label="Trimite" [disabled]="!room()" (onClick)="send()" />
       </div>
     </div>
   `
@@ -44,10 +42,13 @@ interface Msg { id: number; senderId: number; originalText: string; }
 export class Chat implements OnInit {
   private http = inject(HttpClient);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private destroyRef = inject(DestroyRef);
+  private roomService = inject(RoomService);
+  private rooms$ = toObservable(this.roomService.rooms);
   private stomp = new RxStomp();
   private current = new Subscription();
 
-  rooms = signal<Room[]>([]);
   room = signal<Room | null>(null);
   messages = signal<Msg[]>([]);
   names = signal<Record<number, string>>({});
@@ -55,7 +56,7 @@ export class Chat implements OnInit {
   me = 0;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => {
+    this.destroyRef.onDestroy(() => {
       this.current.unsubscribe();
       this.stomp.deactivate();
     });
@@ -72,10 +73,17 @@ export class Chat implements OnInit {
       connectHeaders: { Authorization: `Bearer ${token}` }
     });
     this.stomp.activate();
-    this.http.get<Room[]>('/api/rooms').subscribe(r => this.rooms.set(r));
+    this.roomService.load();
+
+    combineLatest([this.route.paramMap, this.rooms$]).pipe(
+      map(([params, rooms]) => rooms.find(r => r.id === Number(params.get('id')))),
+      filter((r): r is Room => !!r),
+      distinctUntilChanged((a, b) => a.id === b.id),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(r => this.open(r));
   }
 
-  open(r: Room) {
+  private open(r: Room) {
     this.current.unsubscribe();
     this.current = new Subscription();
     this.room.set(r);

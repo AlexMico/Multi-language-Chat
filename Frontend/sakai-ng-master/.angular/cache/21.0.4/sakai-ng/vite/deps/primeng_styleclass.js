@@ -11,16 +11,18 @@ import {
   HostListener,
   Input,
   NgModule,
-  NgZone,
   Renderer2,
   booleanAttribute,
   setClassMetadata,
   ɵɵdefineDirective,
-  ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵdirectiveInject,
   ɵɵlistener
-} from "./chunk-JLR7FQ3G.js";
+} from "./chunk-YJCAQK7J.js";
+import {
+  NgZone,
+  ɵɵdefineInjector
+} from "./chunk-NAAZ6BAQ.js";
 import "./chunk-JRFR6BLO.js";
 import "./chunk-HWYXSU2G.js";
 import "./chunk-MARUHEWW.js";

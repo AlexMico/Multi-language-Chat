@@ -19,6 +19,8 @@ public class RoomController {
                       @NotBlank @Pattern(regexp = "PUBLIC|GROUP") String type,
                       List<Long> memberIds) {}
 
+    record RoomView(Long id, String name, String type) {}
+
     private final RoomRepository rooms;
     private final RoomMemberRepository members;
     private final UserRepository users;
@@ -30,8 +32,17 @@ public class RoomController {
     }
 
     @GetMapping
-    List<Room> list(@AuthenticationPrincipal Jwt jwt) {
-        return rooms.findVisible(me(jwt));
+    List<RoomView> list(@AuthenticationPrincipal Jwt jwt) {
+        Long me = me(jwt);
+        return rooms.findVisible(me).stream().map(r -> {
+            String name = r.getName();
+            if (r.getType().equals("DIRECT")) {
+                String[] ids = r.getDirectKey().split(":");
+                Long other = Long.valueOf(ids[0].equals(me.toString()) ? ids[1] : ids[0]);
+                name = users.findById(other).orElseThrow().getDisplayName();
+            }
+            return new RoomView(r.getId(), name, r.getType());
+        }).toList();
     }
 
     @PostMapping
@@ -50,7 +61,7 @@ public class RoomController {
 
     @PostMapping("/{id}/join")
     @Transactional
-    void join(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
+    void join(@AuthenticationPrincipal Jwt jwt, @PathVariable("id") Long id) {
         rooms.findById(id)
              .filter(room -> room.getType().equals("PUBLIC"))
              .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
@@ -59,7 +70,7 @@ public class RoomController {
 
     @PostMapping("/direct/{userId}")
     @Transactional
-    Room direct(@AuthenticationPrincipal Jwt jwt, @PathVariable Long userId) {
+    Room direct(@AuthenticationPrincipal Jwt jwt, @PathVariable("userId") Long userId) {
         Long me = me(jwt);
         if (me.equals(userId) || !users.existsById(userId))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
